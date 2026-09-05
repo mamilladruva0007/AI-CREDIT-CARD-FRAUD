@@ -1,0 +1,29 @@
+/* =========================
+   DROPDOWN SYSTEM (CLEAN SAAS VERSION)
+========================= */
+
+/* BASE STATE */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.35s ease, opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* OPEN STATE */
+.has-submenu.open .submenu {
+    max-height: 500px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    overflow: hidden;
+}
+
+/* ROTATE ARROW */
+.submenu-arrow {
+    transition: transform 0.3s ease;
+}
+
+.has-submenu.open .submenu-arrow {
+    transform: rotate(180deg);
+}

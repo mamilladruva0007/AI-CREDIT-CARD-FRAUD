@@ -1,0 +1,3 @@
+[PASS] app import + mapper config: App imported OK
+
+[PASS] model relationship graph: All model relationships configured correctly

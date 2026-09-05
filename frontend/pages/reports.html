@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports | SecureGuard AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+
+    <link rel="stylesheet" href="../assets/css/reports.css">
+
+</head>
+
+<body>
+
+    <!-- ===================================================== -->
+    <!-- SHARED COMPONENTS -->
+    <!-- ===================================================== -->
+
+    <div id="sidebarContainer"></div>
+
+    <div id="navbarContainer"></div>
+
+    <div id="toastComponent"></div>
+
+    <div id="loadingComponent"></div>
+
+
+    <!-- ===================================================== -->
+    <!-- MAIN DASHBOARD -->
+    <!-- ===================================================== -->
+
+    <main class="dashboard">
+
+
+        <!-- ================================================= -->
+        <!-- PAGE HEADER -->
+        <!-- ================================================= -->
+
+        <section class="page-header">
+
+            <div class="page-title">
+
+                <h1>
+                    Reports & Analytics
+                </h1>
+
+                <p>
+                    Download reports, monitor fraud statistics
+                    and visualize AI prediction analytics.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+                <button
+                    id="refreshReports"
+                    class="btn btn-outline"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-rotate-right"></i>
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- KPI CARDS -->
+        <!-- Reports KPI removed -->
+        <!-- ================================================= -->
+
+        <section class="reports-summary">
+
+
+            <!-- TRANSACTIONS -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                </div>
+
+                <div class="summary-content">
+
+                    <span>
+                        Transactions
+                    </span>
+
+                    <h2 id="transactionCount">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- FRAUD CASES -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon fraud">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div class="summary-content">
+
+                    <span>
+                        Fraud Cases
+                    </span>
+
+                    <h2 id="fraudCount">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAFE TRANSACTIONS -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon safe">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <div class="summary-content">
+
+                    <span>
+                        Safe Transactions
+                    </span>
+
+                    <h2 id="safeCount">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- DOWNLOAD REPORTS -->
+        <!-- ================================================= -->
+
+        <section class="report-summary">
+
+
+            <!-- TRANSACTION REPORT -->
+
+            <div class="report-card">
+
+                <div class="report-icon">
+
+                    <i class="fa-solid fa-file-csv"></i>
+
+                </div>
+
+                <h2>
+                    Transactions
+                </h2>
+
+                <p>
+                    Export complete transaction history.
+                </p>
+
+                <button
+                    id="downloadTransactions"
+                    class="btn btn-primary"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download CSV
+
+                </button>
+
+            </div>
+
+
+            <!-- PREDICTION REPORT -->
+
+            <div class="report-card">
+
+                <div class="report-icon">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                </div>
+
+                <h2>
+                    Predictions
+                </h2>
+
+                <p>
+                    Export AI prediction history.
+                </p>
+
+                <button
+                    id="downloadPredictions"
+                    class="btn btn-primary"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download CSV
+
+                </button>
+
+            </div>
+
+
+            <!-- FRAUD ALERT REPORT -->
+
+            <div class="report-card">
+
+                <div class="report-icon">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+                <h2>
+                    Fraud Alerts
+                </h2>
+
+                <p>
+                    Export fraud alert reports.
+                </p>
+
+                <button
+                    id="downloadAlerts"
+                    class="btn btn-primary"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download CSV
+
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- ANALYTICS CHART -->
+        <!-- ================================================= -->
+
+        <section class="chart-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Analytics Overview
+                    </h2>
+
+                    <p>
+                        AI fraud detection summary
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-wrapper">
+
+                <canvas id="reportChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ===================================================== -->
+    <!-- JAVASCRIPT -->
+    <!-- ===================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="../assets/js/config.js"></script>
+
+    <script src="../assets/js/components.js"></script>
+
+    <script src="../assets/js/api.js"></script>
+
+    <script src="../assets/js/utils.js"></script>
+
+    <script src="../assets/js/sidebar.js"></script>
+
+    <script src="../assets/js/navbar.js"></script>
+
+    <script src="../assets/js/reports.js"></script>
+
+
+    <!-- ===================================================== -->
+    <!-- INITIALIZE -->
+    <!-- ===================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                if (
+                    typeof loadComponents ===
+                    "function"
+                ) {
+
+                    loadComponents();
+
+                }
+
+                if (
+                    typeof loadReports ===
+                    "function"
+                ) {
+
+                    loadReports();
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

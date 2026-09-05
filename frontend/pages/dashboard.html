@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        SecureGuard AI | Dashboard
+    </title>
+
+
+    <!-- =====================================================
+         GOOGLE FONT
+    ====================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/dashboard.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/sidebar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/navbar.css"
+    >
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- =====================================================
+         CHART JS
+    ====================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+
+    <!-- =====================================================
+         DASHBOARD TABLE STYLES
+    ====================================================== -->
+
+    <style>
+
+        .recent-transactions-card {
+
+            width: 100%;
+
+            overflow: hidden;
+
+        }
+
+
+        .recent-transactions-card
+        .table-responsive {
+
+            width: 100%;
+
+            overflow-x: auto;
+
+            overflow-y: hidden;
+
+            scrollbar-width: thin;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table {
+
+            width: 100%;
+
+            min-width: 1200px;
+
+            border-collapse: collapse;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table th {
+
+            white-space: nowrap;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.4px;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table td {
+
+            white-space: nowrap;
+
+            font-size: 13px;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table th,
+        .recent-transactions-card
+        .dashboard-table td {
+
+            padding: 14px 16px;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table th:first-child,
+        .recent-transactions-card
+        .dashboard-table td:first-child {
+
+            padding-left: 20px;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table th:last-child,
+        .recent-transactions-card
+        .dashboard-table td:last-child {
+
+            padding-right: 20px;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table td.id-cell {
+
+            font-weight: 700;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table td.reference-cell {
+
+            font-weight: 600;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table td.card-holder-cell {
+
+            font-weight: 600;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table td.card-number-cell {
+
+            font-family: monospace;
+
+            letter-spacing: 0.4px;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table td.merchant-cell {
+
+            font-weight: 600;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table td.amount-cell {
+
+            font-weight: 700;
+
+        }
+
+
+        .recent-transactions-card
+        .dashboard-table td.empty-state {
+
+            text-align: center;
+
+            white-space: normal;
+
+            padding: 35px 20px;
+
+        }
+
+
+        .recent-transactions-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .recent-transactions-title i {
+
+            color: #18C7F5;
+
+        }
+
+
+        .recent-count-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 28px;
+
+            height: 24px;
+
+            padding: 0 8px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(
+                    24,
+                    199,
+                    245,
+                    0.12
+                );
+
+            color: #18C7F5;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        @media (max-width: 768px) {
+
+            .recent-transactions-card
+            .table-header {
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                gap: 15px;
+
+            }
+
+
+            .recent-transactions-card
+            .table-actions {
+
+                width: 100%;
+
+            }
+
+
+            .recent-transactions-card
+            .table-actions input {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         COMPONENT CONTAINERS
+    ====================================================== -->
+
+    <div
+        id="sidebarContainer"
+    ></div>
+
+
+    <div
+        id="navbarContainer"
+    ></div>
+
+
+    <div
+        id="toastComponent"
+    ></div>
+
+
+    <div
+        id="loadingComponent"
+    ></div>
+
+
+    <!-- =====================================================
+         DASHBOARD
+    ====================================================== -->
+
+    <main class="dashboard">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+                <p>
+                    AI Credit Card Fraud Detection Platform
+                </p>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <span
+                    id="currentDateTime"
+                ></span>
+
+
+                <button
+                    id="refreshDashboard"
+                    class="btn btn-primary"
+                    type="button"
+                >
+
+                    <i
+                        class="fa-solid fa-rotate"
+                    ></i>
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <section class="cards">
+
+
+            <div class="dashboard-card">
+
+                <i
+                    class="fa-solid fa-credit-card"
+                ></i>
+
+                <span>
+                    Total Transactions
+                </span>
+
+                <h2
+                    id="totalTransactions"
+                >
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <i
+                    class="fa-solid fa-triangle-exclamation"
+                ></i>
+
+                <span>
+                    Fraud Detected
+                </span>
+
+                <h2
+                    id="fraudTransactions"
+                >
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <i
+                    class="fa-solid fa-circle-check"
+                ></i>
+
+                <span>
+                    Safe Transactions
+                </span>
+
+                <h2
+                    id="safeTransactions"
+                >
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <i
+                    class="fa-solid fa-shield-halved"
+                ></i>
+
+                <span>
+                    Average Risk
+                </span>
+
+                <h2
+                    id="fraudRate"
+                >
+                    0%
+                </h2>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <i
+                    class="fa-solid fa-clock"
+                ></i>
+
+                <span>
+                    Pending Review
+                </span>
+
+                <h2
+                    id="pendingTransactions"
+                >
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <i
+                    class="fa-solid fa-calendar-day"
+                ></i>
+
+                <span>
+                    Today's Transactions
+                </span>
+
+                <h2
+                    id="todayTransactions"
+                >
+                    0
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             DASHBOARD GRID
+        ================================================== -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- =================================================
+                 LEFT PANEL
+            ================================================== -->
+
+            <div class="left-panel">
+
+
+                <!-- =================================================
+                     CHART GRID
+                ================================================== -->
+
+                <section class="chart-grid">
+
+
+                    <div class="chart-card">
+
+                        <div class="card-header">
+
+                            <h3>
+                                Transaction Status
+                            </h3>
+
+                        </div>
+
+
+                        <div
+                            class="chart-container"
+                            style="
+                                position: relative;
+                                height: 300px;
+                            "
+                        >
+
+                            <canvas
+                                id="statusChart"
+                            ></canvas>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-card">
+
+                        <div class="card-header">
+
+                            <h3>
+                                Risk Distribution
+                            </h3>
+
+                        </div>
+
+
+                        <div
+                            class="chart-container"
+                            style="
+                                position: relative;
+                                height: 300px;
+                            "
+                        >
+
+                            <canvas
+                                id="riskChart"
+                            ></canvas>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     QUICK ACTIONS
+                ================================================== -->
+
+                <section class="quick-actions">
+
+                    <h2>
+                        Quick Actions
+                    </h2>
+
+
+                    <div class="action-grid">
+
+
+                        <a
+                            href="create-transaction.html"
+                            class="action-card"
+                        >
+
+                            <i
+                                class="fa-solid fa-plus"
+                            ></i>
+
+                            <span>
+                                Create Transaction
+                            </span>
+
+                        </a>
+
+
+                        <a
+                            href="transactions.html"
+                            class="action-card"
+                        >
+
+                            <i
+                                class="fa-solid fa-credit-card"
+                            ></i>
+
+                            <span>
+                                Transactions
+                            </span>
+
+                        </a>
+
+
+                        <a
+                            href="predictions.html"
+                            class="action-card"
+                        >
+
+                            <i
+                                class="fa-solid fa-robot"
+                            ></i>
+
+                            <span>
+                                Predictions
+                            </span>
+
+                        </a>
+
+
+                        <a
+                            href="reports.html"
+                            class="action-card"
+                        >
+
+                            <i
+                                class="fa-solid fa-file-lines"
+                            ></i>
+
+                            <span>
+                                Reports
+                            </span>
+
+                        </a>
+
+
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 RIGHT PANEL
+            ================================================== -->
+
+            <aside class="right-panel">
+
+
+                <!-- =================================================
+                     LIVE ALERTS
+                ================================================== -->
+
+                <section class="alerts-panel">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Live Alerts
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        id="alertsContainer"
+                    >
+
+                        <div class="empty-state">
+
+                            No alerts available.
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+
+        <!-- =================================================
+             RECENT TRANSACTIONS
+
+             LIMIT = 5
+
+             COLUMNS:
+             1. Transaction ID
+             2. Reference
+             3. Card Holder Name
+             4. CC Number
+             5. Merchant
+             6. Category
+             7. Amount
+             8. Date
+             9. Currency
+
+             NO STATUS
+             NO PREDICTION
+             NO ACTION
+             NO N/A COLUMNS
+        ================================================== -->
+
+        <section
+            class="table-card recent-transactions-card"
+        >
+
+
+            <div class="table-header">
+
+                <div>
+
+                    <div
+                        class="recent-transactions-title"
+                    >
+
+                        <i
+                            class="fa-solid fa-clock-rotate-left"
+                        ></i>
+
+                        <h2>
+                            Recent Transactions
+                        </h2>
+
+                        <span
+                            class="recent-count-badge"
+                            id="recentTransactionCount"
+                        >
+                            5
+                        </span>
+
+                    </div>
+
+
+                    <p>
+                        Latest 5 transaction activities
+                    </p>
+
+                </div>
+
+
+                <div class="table-actions">
+
+                    <input
+                        type="text"
+                        id="searchTransaction"
+                        placeholder="Search transaction..."
+                        autocomplete="off"
+                    >
+
+
+                    <a
+                        href="transactions.html"
+                        class="btn btn-secondary"
+                    >
+                        View All
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table
+                    class="dashboard-table"
+                >
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Transaction ID
+                            </th>
+
+                            <th>
+                                Reference
+                            </th>
+
+                            <th>
+                                Card Holder Name
+                            </th>
+
+                            <th>
+                                CC Number
+                            </th>
+
+                            <th>
+                                Merchant
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Currency
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="transactionBody"
+                    >
+
+                        <tr>
+
+                            <td
+                                colspan="9"
+                                class="empty-state"
+                            >
+
+                                Loading transactions...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="dashboard-footer">
+
+            <div>
+                © 2026 SecureGuard AI
+            </div>
+
+            <div>
+                AI Credit Card Fraud Detection Platform
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        src="../assets/js/config.js"
+    ></script>
+
+
+    <script
+        src="../assets/js/api.js"
+    ></script>
+
+
+    <script
+        src="../assets/js/utils.js"
+    ></script>
+
+
+    <script
+        src="../assets/js/components.js"
+    ></script>
+
+
+    <script
+        src="../assets/js/sidebar.js"
+    ></script>
+
+
+    <script
+        src="../assets/js/navbar.js"
+    ></script>
+
+
+    <script
+        src="../assets/js/websocket.js"
+    ></script>
+
+
+    <!-- Dashboard MUST load LAST -->
+
+    <script
+        src="../assets/js/dashboard.js"
+    ></script>
+
+
+</body>
+
+</html>

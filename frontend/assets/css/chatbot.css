@@ -1,0 +1,217 @@
+.chat-container {
+
+    height: 80vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.chat-messages {
+
+    flex: 1;
+
+    padding: 30px;
+
+    overflow-y: auto;
+
+}
+
+.ai-message {
+
+    background: #0E1525;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    margin-bottom: 20px;
+
+    color: white;
+
+    max-width: 70%;
+
+}
+
+.user-message {
+
+    background: var(--primary);
+
+    color: black;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    margin-left: auto;
+
+    margin-bottom: 20px;
+
+    max-width: 70%;
+
+}
+
+.chat-input {
+
+    display: flex;
+
+    padding: 20px;
+
+    border-top: 1px solid var(--border);
+
+    gap: 15px;
+
+}
+
+.chat-input input {
+
+    flex: 1;
+
+    padding: 18px;
+
+    background: #0E1525;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    color: white;
+
+}
+
+.chat-container {
+
+    height: 80vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.chat-messages {
+
+    flex: 1;
+
+    padding: 30px;
+
+    overflow-y: auto;
+
+}
+
+.ai-message {
+
+    background: #0E1525;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    margin-bottom: 20px;
+
+    color: white;
+
+    max-width: 70%;
+
+}
+
+.user-message {
+
+    background: var(--primary);
+
+    color: black;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    margin-left: auto;
+
+    margin-bottom: 20px;
+
+    max-width: 70%;
+
+}
+
+.chat-input {
+
+    display: flex;
+
+    padding: 20px;
+
+    border-top: 1px solid var(--border);
+
+    gap: 15px;
+
+}
+
+.chat-input input {
+
+    flex: 1;
+
+    padding: 18px;
+
+    background: #0E1525;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    color: white;
+
+}
+
+.suggestions {
+
+    display: flex;
+
+    gap: 10px;
+
+    padding: 15px 30px;
+
+    flex-wrap: wrap;
+
+}
+
+.suggestions button {
+
+    background: #0E1525;
+
+    border: 1px solid var(--border);
+
+    color: white;
+
+    padding: 10px 16px;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.suggestions button:hover {
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+}

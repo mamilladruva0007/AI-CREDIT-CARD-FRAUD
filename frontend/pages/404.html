@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        404 | Page Not Found | SecureGuard AI
+
+    </title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Styles -->
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <link rel="stylesheet" href="../assets/css/404.css">
+
+</head>
+
+<body class="not-found-page">
+
+    <!-- Animated Background -->
+
+    <div class="background">
+
+        <span class="blob blob-one"></span>
+
+        <span class="blob blob-two"></span>
+
+        <span class="blob blob-three"></span>
+
+        <span class="grid-overlay"></span>
+
+    </div>
+
+    <main class="not-found-container">
+
+        <div class="not-found-card">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>
+
+                        SecureGuard AI
+
+                    </h2>
+
+                    <p>
+
+                        Enterprise AI Fraud Detection Platform
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="error-number">
+
+                <span>4</span>
+
+                <span class="zero">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </span>
+
+                <span>4</span>
+
+            </div>
+
+            <span class="status-badge">
+
+                PAGE NOT FOUND
+
+            </span>
+
+            <h1>
+
+                Oops! We Couldn't Find That Page
+
+            </h1>
+
+            <p>
+
+                The page you are looking for may have been removed,
+                renamed, or is temporarily unavailable.
+                Please return to the dashboard or go back to the previous page.
+
+            </p>
+            <div class="not-found-actions">
+
+                <a href="dashboard.html" class="btn btn-primary">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Go To Dashboard
+
+                </a>
+
+                <button id="goBackButton" class="btn btn-outline">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Go Back
+
+                </button>
+
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-card">
+
+                    <i class="fa-solid fa-compass"></i>
+
+                    <h3>
+
+                        Navigation
+
+                    </h3>
+
+                    <p>
+
+                        Return to the dashboard and continue
+                        browsing SecureGuard AI.
+
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <i class="fa-solid fa-link-slash"></i>
+
+                    <h3>
+
+                        Broken Link
+
+                    </h3>
+
+                    <p>
+
+                        The requested page may have been
+                        moved or deleted.
+
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <i class="fa-solid fa-life-ring"></i>
+
+                    <h3>
+
+                        Need Help?
+
+                    </h3>
+
+                    <p>
+
+                        Contact the administrator if
+                        the issue continues.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Floating Particles -->
+
+    <div class="particles">
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+    </div>
+    <!-- Toast -->
+
+    <div id="toastComponent"></div>
+
+    <!-- Loading -->
+
+    <div id="loadingComponent"></div>
+
+    <!-- Scripts -->
+
+    <script src="../assets/js/config.js"></script>
+
+    <script src="../assets/js/utils.js"></script>
+
+    <script src="../assets/js/404.js"></script>
+
+    <script>
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            () => {
+
+                const goBackButton =
+
+                    document.getElementById(
+
+                        "goBackButton"
+
+                    );
+
+                goBackButton?.addEventListener(
+
+                    "click",
+
+                    () => {
+
+                        if (
+
+                            window.history.length > 1
+
+                        ) {
+
+                            window.history.back();
+
+                        }
+
+                        else {
+
+                            window.location.href =
+
+                                "index.html";
+
+                        }
+
+                    }
+
+                );
+
+                if (
+
+                    typeof showToast ===
+
+                    "function"
+
+                ) {
+
+                    showToast(
+
+                        "404 Error",
+
+                        "The requested page could not be found.",
+
+                        "warning"
+
+                    );
+
+                }
+
+            }
+
+        );
+
+    </script>
+
+</body>
+
+</html>

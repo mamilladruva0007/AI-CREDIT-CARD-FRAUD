@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Create Transaction | SecureGuard AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/navbar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/sidebar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/create-transaction.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- ======================================================
+         APPLICATION LAYOUT
+    ======================================================= -->
+
+    <div class="app-layout">
+
+
+        <!-- ==================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside id="sidebarContainer"></aside>
+
+
+        <!-- ==================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="dashboard">
+
+
+            <!-- ==================================================
+                 NAVBAR
+            ================================================== -->
+
+            <div id="navbarContainer"></div>
+
+
+            <!-- ==================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <section class="page-header">
+
+                <div class="page-title">
+
+                    <h1>
+                        Create Transaction
+                    </h1>
+
+                    <p>
+                        Add a new transaction to the system.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================================
+                 TRANSACTION FORM
+            ================================================== -->
+
+            <section class="card">
+
+                <form
+                    id="transactionForm"
+                    autocomplete="off"
+                >
+
+                    <div class="form-grid">
+
+
+                        <!-- ==================================================
+                             CARD NUMBER
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="card_number">
+                                Card Number
+                            </label>
+
+                            <input
+                                type="text"
+                                id="card_number"
+                                name="card_number"
+                                maxlength="20"
+                                minlength="1"
+                                inputmode="numeric"
+                                placeholder="Enter card number"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             MERCHANT
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="merchant">
+                                Merchant
+                            </label>
+
+                            <input
+                                type="text"
+                                id="merchant"
+                                name="merchant"
+                                placeholder="Enter merchant name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             CATEGORY
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="category">
+                                Category
+                            </label>
+
+                            <input
+                                type="text"
+                                id="category"
+                                name="category"
+                                placeholder="Enter transaction category"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             AMOUNT
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="amount">
+                                Amount
+                            </label>
+
+                            <input
+                                type="number"
+                                id="amount"
+                                name="amount"
+                                step="0.01"
+                                min="0"
+                                placeholder="Enter amount"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             CITY
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="city">
+                                City
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                name="city"
+                                placeholder="Enter city"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             STATE
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="state">
+                                State
+                            </label>
+
+                            <input
+                                type="text"
+                                id="state"
+                                name="state"
+                                placeholder="Enter state"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             ZIP CODE
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="zip">
+                                ZIP Code
+                            </label>
+
+                            <input
+                                type="text"
+                                id="zip"
+                                name="zip"
+                                placeholder="Enter ZIP code"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             LATITUDE
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="lat">
+                                Latitude
+                            </label>
+
+                            <input
+                                type="number"
+                                id="lat"
+                                name="lat"
+                                step="0.000001"
+                                placeholder="Example: 17.385044"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             LONGITUDE
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="long">
+                                Longitude
+                            </label>
+
+                            <input
+                                type="number"
+                                id="long"
+                                name="long"
+                                step="0.000001"
+                                placeholder="Example: 78.486671"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             DEVICE TYPE
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="device_type">
+                                Device Type
+                            </label>
+
+                            <select
+                                id="device_type"
+                                name="device_type"
+                            >
+
+                                <option value="Mobile">
+                                    Mobile
+                                </option>
+
+                                <option value="Laptop">
+                                    Laptop
+                                </option>
+
+                                <option value="Desktop">
+                                    Desktop
+                                </option>
+
+                                <option value="Tablet">
+                                    Tablet
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             TRANSACTION SOURCE
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="transaction_source">
+                                Transaction Source
+                            </label>
+
+                            <select
+                                id="transaction_source"
+                                name="transaction_source"
+                            >
+
+                                <option value="Manual">
+                                    Manual
+                                </option>
+
+                                <option value="Website">
+                                    Website
+                                </option>
+
+                                <option value="Mobile App">
+                                    Mobile App
+                                </option>
+
+                                <option value="POS">
+                                    POS
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             TRANSACTION TIME
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="transaction_time">
+                                Transaction Time
+                            </label>
+
+                            <input
+                                type="datetime-local"
+                                id="transaction_time"
+                                name="transaction_time"
+                            >
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             DEVICE IDENTIFIER
+                        ================================================== -->
+
+                        <div class="form-group">
+
+                            <label for="device_identifier">
+                                Device Identifier
+                            </label>
+
+                            <input
+                                type="text"
+                                id="device_identifier"
+                                name="device_identifier"
+                                placeholder="Optional device identifier"
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- ==================================================
+                         FORM ACTIONS
+                    ================================================== -->
+
+                    <div class="form-actions">
+
+
+                        <!-- RESET -->
+
+                        <button
+                            type="reset"
+                            class="btn btn-secondary"
+                            id="resetTransactionForm"
+                        >
+
+                            <i class="fa-solid fa-rotate-left"></i>
+
+                            Reset
+
+                        </button>
+
+
+                        <!-- CREATE -->
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Create Transaction
+
+                        </button>
+
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- ======================================================
+         TOAST COMPONENT
+    ======================================================= -->
+
+    <div id="toastComponent"></div>
+
+
+    <!-- ======================================================
+         LOADING COMPONENT
+    ======================================================= -->
+
+    <div id="loadingComponent"></div>
+
+
+    <!-- ======================================================
+         JAVASCRIPT
+    ======================================================= -->
+
+    <script src="../assets/js/config.js"></script>
+
+    <script src="../assets/js/api.js"></script>
+
+    <script src="../assets/js/utils.js"></script>
+
+    <script src="../assets/js/navbar.js"></script>
+
+    <script src="../components.js"></script>
+
+    <script src="../assets/js/sidebar.js"></script>
+
+    <script src="../assets/js/create-transaction.js"></script>
+
+
+</body>
+
+</html>

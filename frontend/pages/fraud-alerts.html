@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,initial-scale=1.0"
+    >
+
+    <title>Fraud Alerts</title>
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <div id="sidebar"></div>
+
+    <div id="toastComponent"></div>
+
+    <div class="dashboard">
+
+        <header class="topbar">
+
+            <h1>
+                Fraud Alerts
+            </h1>
+
+            <button
+                id="exportAlerts"
+                class="btn btn-primary"
+            >
+                Export CSV
+            </button>
+
+        </header>
+
+        <div class="toolbar">
+
+            <input
+                type="text"
+                id="searchAlert"
+                placeholder="Search alerts..."
+            >
+
+            <select id="severityFilter">
+
+                <option value="">
+                    All Severity
+                </option>
+
+                <option value="HIGH">
+                    HIGH
+                </option>
+
+                <option value="MEDIUM">
+                    MEDIUM
+                </option>
+
+                <option value="LOW">
+                    LOW
+                </option>
+
+            </select>
+
+            <select id="statusFilter">
+
+                <option value="">
+                    All Status
+                </option>
+
+                <option value="OPEN">
+                    OPEN
+                </option>
+
+                <option value="RESOLVED">
+                    RESOLVED
+                </option>
+
+            </select>
+
+        </div>
+
+        <section class="table-card">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Transaction</th>
+
+                        <th>Reason</th>
+
+                        <th>Risk Level</th>
+
+                        <th>Fraud Probability</th>
+
+                        <th>Anomaly Score</th>
+
+                        <th>Risk Score</th>
+
+                        <th>Status</th>
+
+                        <th>Created</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="alertTable">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </div>
+
+    <script src="../assets/js/config.js"></script>
+
+    <script src="../assets/js/api.js"></script>
+
+    <script src="../assets/js/utils.js"></script>
+
+    <script src="../assets/js/alerts.js"></script>
+
+</body>
+
+</html>

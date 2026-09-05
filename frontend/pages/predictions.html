@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        SecureGuard AI | Prediction Dashboard
+    </title>
+
+
+    <!-- ================================================= -->
+    <!-- Google Fonts -->
+    <!-- ================================================= -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ================================================= -->
+    <!-- Font Awesome -->
+    <!-- ================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- ================================================= -->
+    <!-- Main Styles -->
+    <!-- ================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/sidebar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/navbar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/predictions.css"
+    >
+
+
+    <!-- ================================================= -->
+    <!-- Chart.js -->
+    <!-- ================================================= -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================================= -->
+    <!-- Shared Components -->
+    <!-- ================================================= -->
+
+    <div id="sidebarContainer"></div>
+
+    <div id="navbarContainer"></div>
+
+    <div id="toastComponent"></div>
+
+    <div id="loadingComponent"></div>
+
+
+    <!-- ================================================= -->
+    <!-- Main Dashboard -->
+    <!-- ================================================= -->
+
+    <main class="dashboard">
+
+
+        <!-- ================================================= -->
+        <!-- Page Header -->
+        <!-- ================================================= -->
+
+        <section class="page-header">
+
+            <div class="page-title">
+
+                <h1>
+                    AI Prediction Dashboard
+                </h1>
+
+                <p>
+                    Monitor fraud predictions, confidence scores,
+                    AI models and transaction risk analysis.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+                <button
+                    id="refreshPredictions"
+                    class="btn btn-outline"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-rotate-right"></i>
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- KPI Cards -->
+        <!-- ================================================= -->
+
+        <section class="prediction-summary">
+
+
+            <!-- Total Predictions -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+                <div class="summary-content">
+
+                    <span>
+                        Total Predictions
+                    </span>
+
+                    <h2 id="totalPredictions">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Fraud Predictions -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon fraud">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+                <div class="summary-content">
+
+                    <span>
+                        Fraud Detected
+                    </span>
+
+                    <h2 id="fraudPredictions">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Safe Predictions -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon safe">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <div class="summary-content">
+
+                    <span>
+                        Safe Transactions
+                    </span>
+
+                    <h2 id="safePredictions">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Average Risk -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon risk">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div class="summary-content">
+
+                    <span>
+                        Average Risk
+                    </span>
+
+                    <h2 id="averageRisk">
+                        0%
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Analytics Charts -->
+        <!-- ================================================= -->
+
+        <section class="charts-grid">
+
+
+            <!-- Prediction Distribution -->
+
+            <div class="chart-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Prediction Distribution
+                        </h3>
+
+                        <p>
+                            Fraud vs Safe Predictions
+                        </p>
+
+                    </div>
+
+                    <span class="chart-badge">
+                        Live
+                    </span>
+
+                </div>
+
+
+                <div class="chart-wrapper">
+
+                    <canvas
+                        id="predictionChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- Risk Analysis -->
+
+            <div class="chart-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Risk Analysis
+                        </h3>
+
+                        <p>
+                            AI Risk Classification
+                        </p>
+
+                    </div>
+
+                    <span class="chart-badge">
+                        Updated
+                    </span>
+
+                </div>
+
+
+                <div class="chart-wrapper">
+
+                    <canvas
+                        id="riskChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Search Toolbar -->
+        <!-- ================================================= -->
+
+        <section class="toolbar-card">
+
+            <div class="toolbar-left">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchPrediction"
+                        placeholder="Search Transaction ID or Merchant"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="toolbar-right">
+
+                <button
+                    class="btn btn-primary"
+                    type="button"
+                    onclick="searchPredictions()"
+                >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Prediction History -->
+        <!-- ================================================= -->
+
+        <section class="table-card">
+
+            <div class="table-header">
+
+                <div>
+
+                    <h2>
+                        Prediction History
+                    </h2>
+
+                    <p>
+                        Complete AI fraud prediction records.
+                    </p>
+
+                </div>
+
+
+                <div class="table-tools">
+
+                    <span class="table-badge">
+                        AI Analysis
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="prediction-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Merchant
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Prediction
+                            </th>
+
+                            <th>
+                                Probability
+                            </th>
+
+                            <th>
+                                Risk Score
+                            </th>
+
+                            <th>
+                                Risk Level
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="predictionTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="table-loading"
+                            >
+
+                                <i
+                                    class="fa-solid fa-spinner fa-spin"
+                                ></i>
+
+                                Loading AI predictions...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Prediction Details + SHAP -->
+        <!-- ================================================= -->
+
+        <section class="details-grid">
+
+
+            <!-- ================================================= -->
+            <!-- Prediction Details -->
+            <!-- ================================================= -->
+
+            <div class="details-card">
+
+                <div class="details-header">
+
+                    <h3>
+                        Prediction Details
+                    </h3>
+
+                    <span class="details-badge">
+                        Live Analysis
+                    </span>
+
+                </div>
+
+
+                <div id="predictionDetails">
+
+                    <div class="empty-state">
+
+                        <i
+                            class="fa-solid fa-circle-info"
+                        ></i>
+
+                        <h4>
+                            No Prediction Selected
+                        </h4>
+
+                        <p>
+                            Prediction details will appear here
+                            when a prediction is selected.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- SHAP Feature Importance -->
+            <!-- ================================================= -->
+
+            <div class="details-card">
+
+                <div class="details-header">
+
+                    <h3>
+                        SHAP Feature Importance
+                    </h3>
+
+                    <span class="details-badge">
+                        Explainable AI
+                    </span>
+
+                </div>
+
+
+                <!-- IMPORTANT:
+                     This ID must remain exactly shapSummary.
+                -->
+
+                <div
+                    id="shapSummary"
+                    class="shap-summary"
+                >
+
+                    <div class="empty-state">
+
+                        <i
+                            class="fa-solid fa-brain"
+                        ></i>
+
+                        <h4>
+                            No Prediction Selected
+                        </h4>
+
+                        <p>
+                            Select a prediction to view
+                            SHAP feature importance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Fraud Probability -->
+        <!-- ================================================= -->
+
+        <section class="details-card">
+
+            <div class="details-header">
+
+                <h3>
+                    Fraud Probability
+                </h3>
+
+                <span id="fraudProbabilityValue">
+                    --
+                </span>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div
+                    id="riskProgress"
+                    class="progress-bar"
+                    style="width: 0%;"
+                >
+                    0%
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Prediction Information -->
+        <!-- ================================================= -->
+
+        <section class="details-card">
+
+            <div class="details-header">
+
+                <h3>
+                    Prediction Information
+                </h3>
+
+            </div>
+
+
+            <table class="info-table">
+
+                <tbody>
+
+                    <tr>
+
+                        <th>
+                            Confidence
+                        </th>
+
+                        <td id="confidenceScore">
+                            --
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <th>
+                            Risk Level
+                        </th>
+
+                        <td id="riskLevel">
+                            --
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <th>
+                            Fraud Probability
+                        </th>
+
+                        <td id="fraudProbability">
+                            --
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================================= -->
+    <!-- JavaScript -->
+    <!-- ================================================= -->
+
+    <script src="../assets/js/config.js"></script>
+
+    <script src="../assets/js/components.js"></script>
+
+    <script src="../assets/js/api.js"></script>
+
+    <script src="../assets/js/utils.js"></script>
+
+    <script src="../assets/js/sidebar.js"></script>
+
+    <script src="../assets/js/navbar.js"></script>
+
+    <script src="../assets/js/websocket.js"></script>
+
+    <script src="../assets/js/predictions.js"></script>
+
+
+</body>
+
+</html>

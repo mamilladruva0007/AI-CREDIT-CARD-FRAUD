@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureGuard AI | Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+
+    <link rel="stylesheet" href="../assets/css/profile.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================================= -->
+    <!-- Shared Components -->
+    <!-- ================================================= -->
+
+    <div id="sidebarContainer"></div>
+
+    <div id="navbarContainer"></div>
+
+    <div id="toastComponent"></div>
+
+    <div id="loadingComponent"></div>
+
+
+    <!-- ================================================= -->
+    <!-- Main Content -->
+    <!-- ================================================= -->
+
+    <main class="dashboard">
+
+
+        <!-- ================================================= -->
+        <!-- Page Header -->
+        <!-- ================================================= -->
+
+        <section class="page-header">
+
+            <div class="page-title">
+
+                <h1>
+                    My Profile
+                </h1>
+
+                <p>
+                    View and manage your account information and security settings.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- User Profile -->
+        <!-- ================================================= -->
+
+        <section class="profile-card">
+
+
+            <div class="profile-avatar">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+
+            <div class="profile-info">
+
+                <h2 id="fullName">
+                    Loading...
+                </h2>
+
+                <span id="username">
+                    @username
+                </span>
+
+                <p id="email">
+                    email@example.com
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Account Information -->
+        <!-- ================================================= -->
+
+        <section class="profile-section">
+
+
+            <div class="section-header">
+
+                <h2>
+
+                    <i class="fa-solid fa-id-card"></i>
+
+                    Account Information
+
+                </h2>
+
+            </div>
+
+
+            <div class="settings-grid">
+
+
+                <div class="setting-item">
+
+                    <div class="setting-icon">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+
+                    <div class="setting-content">
+
+                        <span class="setting-label">
+                            Full Name
+                        </span>
+
+                        <strong id="accountFullName">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="setting-item">
+
+                    <div class="setting-icon">
+
+                        <i class="fa-solid fa-at"></i>
+
+                    </div>
+
+
+                    <div class="setting-content">
+
+                        <span class="setting-label">
+                            Username
+                        </span>
+
+                        <strong id="accountUsername">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="setting-item">
+
+                    <div class="setting-icon">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </div>
+
+
+                    <div class="setting-content">
+
+                        <span class="setting-label">
+                            Email Address
+                        </span>
+
+                        <strong id="accountEmail">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="setting-item">
+
+                    <div class="setting-icon">
+
+                        <i class="fa-solid fa-user-tag"></i>
+
+                    </div>
+
+
+                    <div class="setting-content">
+
+                        <span class="setting-label">
+                            Account Role
+                        </span>
+
+                        <strong id="accountRole">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="setting-item">
+
+                    <div class="setting-icon">
+
+                        <i class="fa-solid fa-calendar"></i>
+
+                    </div>
+
+
+                    <div class="setting-content">
+
+                        <span class="setting-label">
+                            Member Since
+                        </span>
+
+                        <strong id="memberSince">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="setting-item">
+
+                    <div class="setting-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+
+                    <div class="setting-content">
+
+                        <span class="setting-label">
+                            Account Status
+                        </span>
+
+                        <strong id="accountStatus">
+                            Active
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Security -->
+        <!-- ================================================= -->
+
+        <section class="profile-section">
+
+
+            <div class="section-header">
+
+                <h2>
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                    Security & Account
+
+                </h2>
+
+            </div>
+
+
+            <div class="settings-grid">
+
+
+                <button
+                    id="changePasswordBtn"
+                    class="btn btn-warning"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-key"></i>
+
+                    Change Password
+
+                </button>
+
+
+                <button
+                    id="logoutBtn"
+                    class="btn btn-danger"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Logout
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================================================= -->
+    <!-- Scripts -->
+    <!-- ================================================= -->
+
+    <script src="../assets/js/config.js"></script>
+
+    <script src="../assets/js/components.js"></script>
+
+    <script src="../assets/js/api.js"></script>
+
+    <script src="../assets/js/utils.js"></script>
+
+    <script src="../assets/js/sidebar.js"></script>
+
+    <script src="../assets/js/navbar.js"></script>
+
+    <script src="../assets/js/websocket.js"></script>
+
+    <script src="../assets/js/profile.js"></script>
+
+
+    <!-- ================================================= -->
+    <!-- Initialize Profile -->
+    <!-- ================================================= -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            async () => {
+
+                if (
+                    typeof loadComponents === "function"
+                ) {
+
+                    await loadComponents();
+
+                }
+
+                if (
+                    typeof loadProfile === "function"
+                ) {
+
+                    await loadProfile();
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

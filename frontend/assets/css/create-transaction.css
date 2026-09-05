@@ -1,0 +1,142 @@
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.page-title h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.card {
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #18C7F5;
+    box-shadow: 0 0 0 3px rgba(24, 199, 245, .15);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #18C7F5, #3b82f6);
+    color: #fff;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(24, 199, 245, .35);
+}
+
+.result-card {
+    min-height: 180px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 16px;
+    padding: 20px;
+    color: #fff;
+    display: none;
+}
+
+.result-card.success {
+    border-left: 5px solid #22c55e;
+}
+
+.result-card.fraud {
+    border-left: 5px solid #ef4444;
+}
+
+.result-card h2 {
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.result-card p {
+    margin: 8px 0;
+    color: #cbd5e1;
+}
+
+.result-card hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    margin: 18px 0;
+}
+
+@media (max-width:768px) {
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        justify-content: stretch;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+}

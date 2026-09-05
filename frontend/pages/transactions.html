@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Transactions | SecureGuard AI</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/sidebar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/navbar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/transactions.css"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+        }
+
+        /* ==================================================
+           DASHBOARD
+        ================================================== */
+
+        .dashboard {
+            min-height: 100vh;
+            padding: 28px;
+        }
+
+        /* ==================================================
+           PAGE HEADER
+        ================================================== */
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .page-title h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .page-title p {
+            margin: 8px 0 0;
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .page-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ==================================================
+           KPI CARDS
+        ================================================== */
+
+        .transaction-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .transaction-kpi-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 135px;
+            padding: 22px;
+            border-radius: 18px;
+            background: #151b2d;
+            border: 1px solid rgba(53, 102, 169, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .transaction-kpi-card::after {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            right: -35px;
+            bottom: -40px;
+            border-radius: 50%;
+            background: rgba(24, 199, 245, 0.06);
+        }
+
+        .transaction-kpi-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(24, 199, 245, 0.45);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .transaction-kpi-label {
+            position: relative;
+            z-index: 1;
+            font-size: 13px;
+            font-weight: 600;
+            color: #8fa7d1;
+        }
+
+        .transaction-kpi-value {
+            position: relative;
+            z-index: 1;
+            font-size: 34px;
+            line-height: 1;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .transaction-kpi-value.fraud {
+            color: #ff4d5a;
+        }
+
+        .transaction-kpi-value.approved {
+            color: #22c55e;
+        }
+
+        /* ==================================================
+           FILTER BAR
+        ================================================== */
+
+        .transaction-filter-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .transaction-filters {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .transaction-search {
+            min-width: 300px;
+            flex: 1;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 15px;
+            background: #151b2d;
+            border: 1px solid rgba(53, 102, 169, 0.35);
+            border-radius: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .transaction-search:focus-within {
+            border-color: #18c7f5;
+        }
+
+        .transaction-search i {
+            color: #8fa7d1;
+            font-size: 14px;
+        }
+
+        .transaction-search input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .transaction-search input::placeholder {
+            color: #64748b;
+        }
+
+        .transaction-refresh-btn {
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 20px;
+            background: #18c7f5;
+            color: #08111f;
+            border: none;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .transaction-refresh-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(24, 199, 245, 0.22);
+        }
+
+        .transaction-refresh-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ==================================================
+           TABLE CARD
+        ================================================== */
+
+        .transaction-table-card {
+            overflow: hidden;
+            background: #111827;
+            border: 1px solid rgba(53, 102, 169, 0.35);
+            border-radius: 18px;
+        }
+
+        .transaction-table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 25px 28px;
+            background: #111827;
+        }
+
+        .transaction-table-header h2 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .transaction-table-header p {
+            margin: 7px 0 0;
+            color: #8fa7d1;
+            font-size: 13px;
+        }
+
+        .transaction-live-records {
+            color: #dbeafe;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* ==================================================
+           TABLE
+           
+           TYPE REMOVED
+           
+           Columns:
+           ID
+           CARD NUMBER
+           MERCHANT
+           CATEGORY
+           AMOUNT
+           CURRENCY
+           CITY
+           DEVICE
+           SOURCE
+           DATE
+           ACTIONS
+        ================================================== */
+
+        .transaction-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .transaction-table {
+            width: 100%;
+            min-width: 1200px;
+            border-collapse: collapse;
+        }
+
+        .transaction-table thead {
+            background: #0d1424;
+        }
+
+        .transaction-table th {
+            padding: 16px 18px;
+            text-align: left;
+            color: #8fa7d1;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .transaction-table td {
+            padding: 17px 18px;
+            border-top: 1px solid rgba(53, 102, 169, 0.22);
+            color: #f8fafc;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .transaction-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .transaction-table tbody tr:hover {
+            background: rgba(24, 199, 245, 0.035);
+        }
+
+        /* ==================================================
+           ACTION BUTTONS
+        ================================================== */
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-buttons button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 38px;
+            padding: 8px 13px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition:
+                transform 0.15s ease,
+                opacity 0.15s ease;
+        }
+
+        .action-buttons button:hover {
+            transform: translateY(-1px);
+        }
+
+        .view-btn {
+            color: #18c7f5;
+            background: rgba(24, 199, 245, 0.12);
+            border: 1px solid rgba(24, 199, 245, 0.15);
+        }
+
+
+        /* ==================================================
+           PAGINATION
+        ================================================== */
+
+        .pagination-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .pagination-wrapper .btn {
+            min-height: 42px;
+            padding: 0 18px;
+            border-radius: 10px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .pagination-wrapper button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            min-width: 110px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ==================================================
+           MODAL
+        ================================================== */
+
+        #transactionModal {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(6px);
+        }
+
+        #transactionModal .modal-content {
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #141c2c;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
+        }
+
+        #transactionModal .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        #transactionModal .modal-header h2 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        #transactionModal .close {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        #transactionModal .close:hover {
+            color: #ff4d5a;
+            background: rgba(255, 77, 90, 0.12);
+        }
+
+        #transactionModal .modal-body {
+            padding: 24px;
+        }
+
+        /* ==================================================
+           DETAIL GRID
+        ================================================== */
+
+        .transaction-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .detail-section-title {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            margin-bottom: 2px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(24, 199, 245, 0.07);
+            border: 1px solid rgba(24, 199, 245, 0.12);
+            color: #18c7f5;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .detail-section-title:first-child {
+            margin-top: 0;
+        }
+
+        .detail-item {
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-item span:first-child {
+            display: block;
+            margin-bottom: 7px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-item strong {
+            color: #ffffff;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        /* ==================================================
+           EMPTY STATE
+        ================================================== */
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .empty-state {
+            padding: 45px 20px !important;
+            color: #64748b !important;
+            text-align: center !important;
+        }
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 1200px) {
+
+            .transaction-kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .dashboard {
+                padding: 20px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .transaction-filter-section {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .transaction-filters {
+                width: 100%;
+            }
+
+            .transaction-search {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .transaction-refresh-btn {
+                align-self: flex-start;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .dashboard {
+                padding: 15px;
+            }
+
+            .transaction-kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .transaction-table-header {
+                padding: 20px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .transaction-table-header h2 {
+                font-size: 18px;
+            }
+
+            .transaction-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-section-title,
+            .detail-item.full {
+                grid-column: 1;
+            }
+
+            .pagination-wrapper {
+                gap: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==================================================
+         SIDEBAR
+    ================================================== -->
+
+    <div id="sidebarContainer"></div>
+
+    <!-- ==================================================
+         NAVBAR
+    ================================================== -->
+
+    <div id="navbarContainer"></div>
+
+    <!-- ==================================================
+         TOAST
+    ================================================== -->
+
+    <div id="toastComponent"></div>
+
+    <!-- ==================================================
+         LOADING
+    ================================================== -->
+
+    <div id="loadingComponent"></div>
+
+    <!-- ==================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="dashboard">
+
+        <!-- ==================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <section class="page-header">
+
+            <div class="page-title">
+
+                <h1>
+                    Transactions
+                </h1>
+
+                <p>
+                    View, search, export and manage
+                    transaction records.
+                </p>
+
+            </div>
+
+            <div class="page-actions">
+
+                <button
+                    id="exportCSV"
+                    class="btn btn-secondary"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-file-export"></i>
+
+                    Export CSV
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             KPI CARDS
+        ================================================== -->
+
+        <section class="transaction-kpi-grid">
+
+            <div class="transaction-kpi-card">
+
+                <span class="transaction-kpi-label">
+                    Total Transactions
+                </span>
+
+                <span
+                    id="totalTransactions"
+                    class="transaction-kpi-value"
+                >
+                    0
+                </span>
+
+            </div>
+
+            <div class="transaction-kpi-card">
+
+                <span class="transaction-kpi-label">
+                    Fraud Detected
+                </span>
+
+                <span
+                    id="fraudTransactions"
+                    class="transaction-kpi-value fraud"
+                >
+                    0
+                </span>
+
+            </div>
+
+            <div class="transaction-kpi-card">
+
+                <span class="transaction-kpi-label">
+                    Approved
+                </span>
+
+                <span
+                    id="approvedTransactions"
+                    class="transaction-kpi-value approved"
+                >
+                    0
+                </span>
+
+            </div>
+
+            <div class="transaction-kpi-card">
+
+                <span class="transaction-kpi-label">
+                    Total Transaction Amount
+                </span>
+
+                <span
+                    id="totalAmount"
+                    class="transaction-kpi-value"
+                >
+                    ₹0.00
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             SEARCH / REFRESH
+        ================================================== -->
+
+        <section class="transaction-filter-section">
+
+            <div class="transaction-filters">
+
+                <div class="transaction-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        id="searchBox"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Search ID, card number, merchant, category, city..."
+                    >
+
+                </div>
+
+            </div>
+
+            <button
+                id="refreshTransactions"
+                class="transaction-refresh-btn"
+                type="button"
+            >
+
+                <i class="fa-solid fa-rotate-right"></i>
+
+                Refresh
+
+            </button>
+
+        </section>
+
+        <!-- ==================================================
+             TRANSACTION TABLE
+             
+             TYPE REMOVED
+             CARD HOLDER REMOVED
+        ================================================== -->
+
+        <section class="transaction-table-card">
+
+            <div class="transaction-table-header">
+
+                <div>
+
+                    <h2>
+                        Transaction History
+                    </h2>
+
+                    <p>
+                        Complete transaction information.
+                    </p>
+
+                </div>
+
+                <div class="transaction-live-records">
+                    Live Records
+                </div>
+
+            </div>
+
+            <div class="transaction-table-wrapper">
+
+                <table class="transaction-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Transaction ID
+                            </th>
+
+                            <th>
+                                Card Number
+                            </th>
+
+                            <th>
+                                Merchant
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Currency
+                            </th>
+
+                            <th>
+                                City
+                            </th>
+
+                            <th>
+                                Device
+                            </th>
+
+                            <th>
+                                Source
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="transactionTable">
+
+                        <!-- Transactions loaded dynamically -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             PAGINATION
+        ================================================== -->
+
+        <section class="pagination-wrapper">
+
+            <button
+                id="previousPage"
+                class="btn btn-secondary"
+                type="button"
+            >
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+                Previous
+
+            </button>
+
+            <div
+                id="pageInfo"
+                class="page-info"
+            >
+                Page 1 of 1
+            </div>
+
+            <button
+                id="nextPage"
+                class="btn btn-secondary"
+                type="button"
+            >
+
+                Next
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- ==================================================
+         TRANSACTION DETAILS MODAL
+    ================================================== -->
+
+    <div
+        id="transactionModal"
+        class="modal"
+        style="display: none;"
+    >
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>
+                    Transaction Details
+                </h2>
+
+                <button
+                    id="closeModal"
+                    class="close"
+                    type="button"
+                    aria-label="Close transaction details"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <div
+                id="modalBody"
+                class="modal-body"
+            >
+
+                <!-- Transaction details loaded dynamically -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script src="../assets/js/config.js"></script>
+
+    <script src="../components.js"></script>
+
+    <script src="../assets/js/api.js"></script>
+
+    <script src="../assets/js/utils.js"></script>
+
+    <script src="../assets/js/sidebar.js"></script>
+
+    <script src="../assets/js/navbar.js"></script>
+
+    <script src="../assets/js/transactions.js"></script>
+
+</body>
+
+</html>

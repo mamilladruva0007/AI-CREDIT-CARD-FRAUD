@@ -1,0 +1,35 @@
+.badge {
+
+    padding: 8px 16px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.high {
+
+    background: #FF4D5A22;
+
+    color: #FF4D5A;
+
+}
+
+.medium {
+
+    background: #F5B40022;
+
+    color: #F5B400;
+
+}
+
+.low {
+
+    background: #00C67A22;
+
+    color: #00C67A;
+
+}
